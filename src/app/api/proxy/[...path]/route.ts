@@ -52,11 +52,16 @@ async function proxyRequest(request: NextRequest, method: string) {
     try {
       accessToken = await getAccessToken(logtoConfig, resourceIndicator);
     } catch (error) {
-      console.warn('Failed to get access token with resource indicator:', String(error));
+      console.warn('Failed to get access token with resource indicator:', error);
+      const detail =
+        error instanceof Error
+          ? `${error.name}: ${error.message}${error.cause ? ` (${String(error.cause)})` : ''}`
+          : String(error);
       return NextResponse.json(
         {
           error: 'Unable to obtain an API access token',
-          help: 'Try signing in again. If the problem persists, check the Logto API resource and refresh-token configuration.',
+          help: 'Sign out and sign in again in this browser. If the problem persists, check the Logto API resource and refresh-token configuration.',
+          ...(process.env.NODE_ENV !== 'production' ? { detail } : {}),
         },
         { status: 401 }
       );

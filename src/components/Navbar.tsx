@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { History, LogOut } from 'lucide-react';
 
 type NavbarProps = {
   isAuthenticated: boolean;
@@ -20,13 +21,9 @@ const Navbar = ({ isAuthenticated, claims }: NavbarProps) => {
     window.location.href = '/api/auth/signout';
   };
 
-  const handleHomeClick = () => {
-    window.location.href = '/home';
-  };
-
   return (
-    <div className='navbar bg-base-200 shadow-sm'>
-      <div className='navbar-start'>
+    <div className='navbar min-h-14 bg-base-200 px-2 shadow-sm sm:px-4'>
+      <div className='navbar-start min-w-0 flex-1'>
         {/* <div className='dropdown'>
           <div
             tabIndex={0}
@@ -61,30 +58,31 @@ const Navbar = ({ isAuthenticated, claims }: NavbarProps) => {
         <ul>
           <li>
             <Link
-            className='ml-3 btn btn-outline text-lg font-medium'
-            href='/home/history'>Histórico</Link>
+              className='btn btn-ghost min-h-11 gap-2 px-2 sm:btn-outline sm:px-3'
+              href='/home/history'
+              aria-label='Abrir histórico'
+            >
+              <History className='h-5 w-5 shrink-0' />
+              <span className='hidden sm:inline'>Histórico</span>
+            </Link>
           </li>
         </ul>
       </div>
-      <div className='navbar-center'>
-        <a
-          onClick={() => {
-            handleHomeClick();
-          }}
-          className='btn btn-ghost text-3xl'
-        >
+      <div className='navbar-center flex-none'>
+        <Link href='/home' className='btn btn-ghost min-h-11 px-2 text-xl font-bold sm:text-2xl md:text-3xl'>
           PDZ+
-        </a>
+        </Link>
       </div>
-      <div className='navbar-end'>
+      <div className='navbar-end min-w-0 flex-1 gap-1'>
         <div
           role='button'
-          className='dropdown dropdown-start mr-3 flex items-center gap-3 btn p-0'
+          className='dropdown dropdown-end flex min-h-11 min-w-11 items-center gap-2 btn p-0 sm:gap-3'
           tabIndex={0}
+          aria-label='Menu da conta'
         >
           <div className=''>
             <div className='avatar'>
-              <div className='w-10 rounded-full'>
+              <div className='w-9 rounded-full sm:w-10'>
                 <img
                   alt='Profile picture'
                   src={claims?.picture || getPlaceholderImage(claims?.username || claims?.name || claims?.sub)}
@@ -99,15 +97,17 @@ const Navbar = ({ isAuthenticated, claims }: NavbarProps) => {
             </div>
             <ul
               tabIndex={0}
-              className='menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 p-2 shadow'
+              className='menu menu-sm dropdown-content bg-base-100 rounded-box z-[20] mt-2 w-48 p-2 shadow'
             >
               <li>
-                <a onClick={handleLogout}>Logout</a>
+                <a className='min-h-11' onClick={handleLogout}>
+                  <LogOut className='h-4 w-4' /> Sair
+                </a>
               </li>
             </ul>
           </div>
           {isAuthenticated && claims && (
-            <div className='navbar-user'>
+            <div className='navbar-user hidden min-w-0 max-w-32 truncate md:block'>
               <span className='font-bold'>{claims.username || claims.name || claims.sub}</span>
             </div>
           )}

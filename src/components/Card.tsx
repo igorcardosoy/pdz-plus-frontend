@@ -15,7 +15,20 @@ interface CardProps {
   buttonSize?: 'sm' | 'md';
 }
 
+const getSafeExternalLink = (link?: string) => {
+  if (!link) return null;
+
+  try {
+    const url = new URL(link);
+    return url.protocol === 'https:' || url.protocol === 'magnet:' ? url.href : null;
+  } catch {
+    return null;
+  }
+};
+
 const Card = ({ title, description, providers, buttonText, link, category, categories, tracker, onButtonClick, showDeleteButton, onDeleteClick, buttonSize = 'md' }: CardProps) => {
+  const safeLink = getSafeExternalLink(link);
+
   return (
     <div className={`card bg-base-200 shadow-sm h-64 md:w-96 w-full max-w-sm`}>
       <div className='card-body justify-between'>
@@ -65,22 +78,31 @@ const Card = ({ title, description, providers, buttonText, link, category, categ
             {onButtonClick ? (
               <button
                 className={`btn btn-primary ${buttonSize === 'sm' ? 'btn-sm' : ''}`}
+                disabled={!safeLink}
                 onClick={() => {
+                  if (!safeLink) return;
                   onButtonClick();
-                  if (link) {
-                    window.open(link, '_blank');
-                  }
+                  window.open(safeLink, '_blank', 'noopener,noreferrer');
                 }}
               >
                 {buttonText}
               </button>
-            ) : (
+            ) : safeLink ? (
               <a
-                href={link}
+                href={safeLink}
                 target='_blank'
+                rel='noopener noreferrer'
+                className={`btn btn-primary ${buttonSize === 'sm' ? 'btn-sm' : ''}`}
               >
-                <button className={`btn btn-primary ${buttonSize === 'sm' ? 'btn-sm' : ''}`}>{buttonText}</button>
+                {buttonText}
               </a>
+            ) : (
+              <button
+                className={`btn btn-primary ${buttonSize === 'sm' ? 'btn-sm' : ''}`}
+                disabled
+              >
+                {buttonText}
+              </button>
             )}
           </div>
         </div>

@@ -20,6 +20,10 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## TMDB posters
+
+Movie and series posters are fetched server-side. Set `TMDB_ACCESS_TOKEN` to a TMDB API Read Access Token in `.env.local` for local development and in the server environment for deployment. In development, `.env.development.local` overrides `.env.local`, so make sure the active file contains the valid token. Do not use a `NEXT_PUBLIC_` variable for this token.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

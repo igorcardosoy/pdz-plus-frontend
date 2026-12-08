@@ -27,8 +27,9 @@ const Input = ({ icon, clearable, onClear, ...props }: InputProps) => {
           {clearable && props.value ? (
             <button
               type="button"
-              className="text-gray-500 hover:text-gray-700"
+              className="btn btn-ghost btn-circle btn-sm min-h-10 min-w-10 text-gray-500 hover:text-gray-200"
               onClick={onClear}
+              aria-label='Limpar busca'
             >
               <X size={16} />
             </button>

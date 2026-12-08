@@ -21,15 +21,15 @@ const Dropdown = ({ children, title, selectedValue }: DropdownProps) => {
   }
 
   return (
-    <div className='flex items-center justify-center mt-4 gap-2'>
-      <p className='text-center'>
+    <div className='mt-4 flex w-full max-w-xl items-center justify-between gap-3 sm:justify-center'>
+      <p className='text-sm text-center sm:text-base'>
         <span className='font-semibold'>{title}</span>
       </p>
       <div className='dropdown dropdown-end'>
         <div
           tabIndex={0}
           role='button'
-          className='btn btn-sm m-1'
+          className='btn min-h-11 max-w-[70vw] m-0 px-3 sm:px-4'
         >
           {(() => {
             const selectedChild = optionChildren.find(child => (child.props as any).value === selectedValue);
@@ -38,7 +38,7 @@ const Dropdown = ({ children, title, selectedValue }: DropdownProps) => {
         </div>
         <ul
           tabIndex={0}
-          className='dropdown-content menu bg-base-100 rounded-box z-[1] w-52 p-2 shadow'
+          className='dropdown-content menu bg-base-100 rounded-box z-[20] w-56 max-w-[calc(100vw-2rem)] p-2 shadow'
         >
           {optionChildren}
         </ul>

@@ -6,6 +6,7 @@ export interface SearchResponse {
 
 export interface Movie {
   Title: string;
+  Titles?: string[];
   Providers?: string[];
   Description?: string;
   Link: string;
