@@ -97,12 +97,17 @@ const Navbar = ({ isAuthenticated, claims }: NavbarProps) => {
             </div>
             <ul
               tabIndex={0}
-              className='menu menu-sm dropdown-content bg-base-100 rounded-box z-[20] mt-2 w-48 p-2 shadow'
+              className='menu menu-sm dropdown-content z-[20] mt-2 w-48 rounded-xl border border-base-300 bg-base-200 p-2 shadow-lg'
             >
               <li>
-                <a className='min-h-11' onClick={handleLogout}>
-                  <LogOut className='h-4 w-4' /> Sair
-                </a>
+                <button
+                  type='button'
+                  className='min-h-11 rounded-lg px-3 text-base-content transition-colors hover:bg-error/10 hover:text-error'
+                  onClick={handleLogout}
+                >
+                  <LogOut className='h-4 w-4' />
+                  <span>Sair</span>
+                </button>
               </li>
             </ul>
           </div>
